@@ -1,0 +1,187 @@
+
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<title>공공데이터 품질관리 기준으로 본 데이터 전처리 실무 · 빛의여행</title>
+<meta name="description" content="공공데이터 품질관리 기준과 절차를 바탕으로 데이터 전처리 실무 방법과 공식 절차를 상세히 설명합니다."/>
+<link rel="canonical" href="https://gemini2k.kr/public-data-quality-preprocessing.html"/>
+
+<meta name="google-site-verification" content="dP1lX4WQJ_p9BA2FLp0NJOC-HSh3YjbdrYMpSSLKvMI"/>
+<meta name="naver-site-verification" content="eb8cd06a529fb9f22f2db45b434fb83254f1c44d"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="빛의여행"/>
+<meta property="og:title" content="공공데이터 품질관리 기준으로 본 데이터 전처리 실무"/>
+<meta property="og:description" content="공공데이터 품질관리 기준과 절차를 바탕으로 데이터 전처리 실무 방법과 공식 절차를 상세히 설명합니다."/>
+<meta property="og:url" content="https://gemini2k.kr/public-data-quality-preprocessing.html"/>
+<meta property="og:image" content="https://gemini2k.kr/assets/public-data-quality-preprocessing-833493aa68.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="공공데이터 품질관리 기준으로 본 데이터 전처리 실무"/>
+<meta name="twitter:description" content="공공데이터 품질관리 기준과 절차를 바탕으로 데이터 전처리 실무 방법과 공식 절차를 상세히 설명합니다."/>
+<meta name="twitter:image" content="https://gemini2k.kr/assets/public-data-quality-preprocessing-833493aa68.webp"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W0ZXZT5ED"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6W0ZXZT5ED');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5930096672475061" crossorigin="anonymous"></script>
+<script>try{if(localStorage.getItem('lang')==='en')document.documentElement.className+=' lang-en';}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="alternate" type="application/rss+xml" title="빛의여행" href="feed.xml"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"공공데이터 품질관리 기준으로 본 데이터 전처리 실무","description":"공공데이터 품질관리 기준과 절차를 바탕으로 데이터 전처리 실무 방법과 공식 절차를 상세히 설명합니다.","datePublished":"2026-11-30T07:04:58+09:00","dateModified":"2026-11-30T07:04:58+09:00","author":{"@type":"Person","name":"GEMINI2K","url":"https://gemini2k.kr/about.html"},"publisher":{"@type":"Organization","name":"빛의여행","url":"https://gemini2k.kr/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://gemini2k.kr/public-data-quality-preprocessing.html"},"inLanguage":"ko-KR","image":["https://gemini2k.kr/assets/public-data-quality-preprocessing-833493aa68.webp"],"keywords":"데이터분석, 공공데이터 품질관리, 데이터 전처리, 공공데이터 표준, 데이터 품질 평가, 데이터 전처리 절차"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"빛의여행","item":"https://gemini2k.kr/"},{"@type":"ListItem","position":2,"name":"데이터분석","item":"https://gemini2k.kr/cat-data.html"},{"@type":"ListItem","position":3,"name":"공공데이터 품질관리 기준으로 본 데이터 전처리 실무","item":"https://gemini2k.kr/public-data-quality-preprocessing.html"}]}]}</script>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <a class="wordmark" href="index.html">빛의여행<span class="dot">.</span></a>
+  <nav class="nav">
+    <a href="index.html" class="navon"><span class="ko">전체</span><span class="en">All</span></a><a href="cat-news.html"><span class="ko">뉴스</span><span class="en">News</span></a><a href="cat-ai.html"><span class="ko">인공지능</span><span class="en">AI</span></a><a href="cat-data.html"><span class="ko">데이터분석</span><span class="en">Data</span></a><a href="cat-security.html"><span class="ko">정보보안</span><span class="en">Security</span></a><a href="cat-privacy.html"><span class="ko">개인정보</span><span class="en">Privacy</span></a><a href="cat-gis.html"><span class="ko">공간정보</span><span class="en">GIS</span></a><a href="cat-cert.html"><span class="ko">자격증</span><span class="en">Certifications</span></a>
+    <a href="about.html"><span class="ko">소개</span><span class="en">About</span></a>
+    <a href="https://gemini2k.co.kr" target="_blank" rel="noopener" class="navtool"><span class="ko">도구</span><span class="en">Tools</span></a>
+    <button class="langtoggle" type="button" onclick="toggleLang()" aria-label="language"><span class="ko">EN</span><span class="en">한국어</span></button>
+  </nav>
+</div></header>
+<div class="wrap">
+  <article class="post">
+    <h1 class="post-title">공공데이터 품질관리 기준으로 본 데이터 전처리 실무</h1>
+    <div class="post-meta"><span class="author">GEMINI2K</span><span>·</span><span>2026년 11월 30일</span></div>
+    <img class="post-hero" src="assets/public-data-quality-preprocessing-833493aa68.webp" alt="공공데이터 품질관리 기준으로 본 데이터 전처리 실무"/>
+    <div class="post-body"><h2>공공데이터 품질관리: 대상, 절차와 근거</h2>
+<p>기관에서 데이터베이스(DB)나 파일 등 공공데이터를 관리한다면, 이 데이터가 표준과 품질 기준을 얼마나 충실하게 지키고 있는지 평가를 준비해야 한다. 행정안전부는 ‘공공데이터의 제공 및 이용 활성화에 관한 법률’(공공데이터법) 제22조와 시행령 제17조에 따라 각 공공기관의 데이터 품질수준을 매년 진단·평가한다.</p>
+<p>평가 범위는 중앙행정기관, 지방자치단체, 공공기관, 시도교육청 등 ‘공공기관’(국가기관, 지자체, 지능정보화 기본법상 공공기관)이 모두 해당된다. 국가중점DB 등에서 시작해 2025년 기준 684개 기관 7,416개 DB가 평가를 받았다.</p>
+<p>매년 행정안전부가 이 결과를 공표하고, 운영실태 평가가 우수한 기관에 포상을 실시한다. 공공기관은 데이터 품질관리에 책임 있는 ‘공공데이터제공책임관’과 실무담당자를 임명해 홈페이지에 공표하고, 책임관은 내부 정책 수립 및 데이터 품질관리를 총괄한다.</p>
+<h3>실제 점검시 나오는 실수</h3>
+<p>근거 법령과 가이드:
+- <a href="https://www.law.go.kr/법령/공공데이터의제공및이용활성화에관한법률">공공데이터법 제22조, 제23조, 시행령 제17조, 행정안전부고시 제2025-19호</a>
+- <a href="https://mois.go.kr/frt/sub/a06/b02/openData_3/screen.do">공공데이터 품질제고 공식 안내</a></p>
+<h2>품질관리 평가 틀과 데이터 표준</h2>
+<p>평가는 아래 3개 영역, 8개 지표로 진행된다. 기관마다 현황 점검표를 구축해 증빙 자료로 삼기 좋다.</p>
+<table>
+<thead>
+<tr>
+<th>영역</th>
+<th>평가지표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>데이터 품질관리 체계</td>
+<td>① DB관리 ② 예방적 품질관리 ③ 표준관리 ④ 구조관리 ⑤ 연계관리</td>
+</tr>
+</tbody>
+</table>
+<p>공공데이터 제공 표준은 2014년부터 제정되어, 2026년 9월 기준 300종의 표준 데이터셋이 지정되어 있다. 기관별로 자신의 데이터가 해당 표준 유형(항목, 형식, 단위, 코드 등)을 지키는지 데이터 Go 포털에서 비교해야 한다.</p>
+<p>공공DB 구축·개선시 '공공데이터 공통표준용어'를 활용해야 한다. 2026년 9월 13,159개까지 확대된 용어집은 수작업 설계 표 대신 그대로 접목하면 시간 절감 효과가 있다.</p>
+<ul>
+<li><a href="https://www.data.go.kr">표준 데이터셋 및 용어집 확인: www.data.go.kr</a></li>
+</ul>
+<h3>기관 실무 팁</h3>
+<ul>
+<li>개방용 오픈데이터, 업무시스템별 DB구축, 신규 SI의 경우 모두 표준 데이터셋·공통표준용어 우선 검토</li>
+</ul>
+<h2>데이터 전처리의 범위와 공식 절차</h2>
+<p>데이터 전처리는 원천 자료의 결측값, 이상치, 오타, 서로 다른 단위·형식을 분석·모델링에 쓸 수 있도록 정제하는 과정이다. 이 과정에서 모형 성능이 크게 좌우되며, 실운영/분석 현장에선 탐색적 데이터분석과 함께 수회 반복한다.</p>
+<p>파생되는 주요 전처리 유형:
+- 이상치 처리
+- 결측치 처리
+- 노이즈/오타/특수문자 제거
+- 칼럼명·데이터형 통일
+- 개인정보 보호(비식별화, 노이즈 추가, 암호화)
+- 병합/분할/코드 조정
+- 차원 축소(주성분 분석 등), 샘플링(언더·오버샘플)</p>
+<p>전처리 종합 순서는 다음과 같다:</p>
+<ol>
+<li><strong>데이터 분할(split)</strong>: 학습·테스트(평가)셋 구별</li>
+<li><strong>fit:</strong> 학습 데이터 기준값(평균, 최댓값, 대치값 등) 산출</li>
+<li><strong>transform:</strong> 학습·테스트 모두에 같은 변환 적용</li>
+</ol>
+<p>::: 데이터 누수 주의 :::
+- fit값(예: 평균·표준편차·최솟값 등) 산출을 전체 데이터로 하면 평가셋 정보가 섞여 실제 성능보다 높게 나온다.
+- 평가셋에는 fit, fit_transform 사용 금지. scikit-learn Pipeline 사용 추천.</p>
+<h3>실제 시험 및 제출용 예시</h3>
+<table>
+<thead>
+<tr>
+<th>목적</th>
+<th>기법(수식)</th>
+<th>도구 예시</th>
+<th>결과/특징</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정규화</td>
+<td>( x' = \frac{x - x_{min}}{x_{max} - x_{min}} )</td>
+<td>MinMaxScaler</td>
+<td>값이 0~1로 변환</td>
+</tr>
+<tr>
+<td>표준화</td>
+<td>( z = \frac{x - \bar{x}}{s} )</td>
+<td>StandardScaler</td>
+<td>평균 0, 표준편차 1</td>
+</tr>
+<tr>
+<td>결측치</td>
+<td>삭제, 평균·중앙값 대치, 모형 기반 대치</td>
+<td>dropna, fillna, SimpleImputer</td>
+<td>삭제면 행/열 감소, 대치면 값 치환</td>
+</tr>
+<tr>
+<td>이상치</td>
+<td>IQR 1.5배, z점수</td>
+<td>quantile, clip</td>
+<td>극단값 삭제(clip), 값대체</td>
+</tr>
+<tr>
+<td>샘플링</td>
+<td>언더/오버샘플링, 층화추출</td>
+<td>sample, train_test_split(stratify)</td>
+<td>클래스 불균형 보정</td>
+</tr>
+</tbody>
+</table>
+<h3>흔한 실수</h3>
+<ul>
+<li>기준 값 구축부터 전체 데이터에 적용(데이터 누수 발생)  </li>
+<li>단위·포맷 자동화에만 의존, 데이터 설명자 누락</li>
+</ul>
+<h2>공공데이터 실무에서 전처리 연결 포인트</h2>
+<p>예를 들어 민원 시스템을 신규 구축하거나, 오픈API용 DB를 업데이트하는 기관은 아래와 같은 확인 과정을 거친다.</p>
+<ul>
+<li>결측치/오류 데이터의 처리 기준(삭제, 대치) 수립 및 시행</li>
+<li>변환(정규화, 표준화) 필요성 평가 후 모형 성능 향상 적용</li>
+</ul>
+<h2>실무 제언</h2>
+<p>공공데이터 품질관리를 성공적으로 준비하려면, 기관별로 제공 표준에 맞는 전처리 절차와 품질 진단 체계를 함께 확보해 놓길 권한다. 평가 대응 문서는 사후에 만들기보다 실전 데이터 흐름에서 자연스럽게 쌓이도록 관리체계를 먼저 정비하는 것이 바람직하다.</p>
+<h2>참고 자료</h2>
+<ul>
+<li><a href="https://mois.go.kr/frt/sub/a06/b02/openData_3/screen.do">행정안전부 공공데이터 품질 제고 공식 안내</a></li>
+<li>데이터 전처리 – IT위키</li>
+<li><a href="https://www.law.go.kr/법령/공공데이터의제공및이용활성화에관한법률">공공데이터의 제공 및 이용 활성화에 관한 법률</a></li>
+</ul>
+
+<hr/>
+<p class="ai-disclosure" style="font-size:0.9em;color:#6b7280;margin-top:1.5em">ℹ️ 이 글은 생성형 AI로 작성되었습니다. 대표 이미지도 AI로 생성했습니다. 법령·수치·일정 등은 관계 기관의 원문(법령, 고시, 보도자료)으로 확인하시기 바랍니다.</p></div>
+    <div class="labels"><span>#데이터분석</span><span>#공공데이터 품질관리</span><span>#데이터 전처리</span><span>#공공데이터 표준</span><span>#데이터 품질 평가</span><span>#데이터 전처리 절차</span></div>
+    
+    <section class="related" aria-label="related posts">
+      <h2><span class="ko">함께 읽으면 좋은 글</span><span class="en">Related posts</span></h2>
+      <ul><li><a href="automating-data-processing-with-excel-and-python.html"><span class="rcat">데이터분석</span><span class="rtitle">엑셀과 파이썬을 연계한 데이터 처리 자동화</span></a></li><li><a href="data-anonymization-privacy-protection-utilization.html"><span class="rcat">데이터분석</span><span class="rtitle">개인정보 비식별화: 데이터 활용과 보호 사이</span></a></li><li><a href="building-data-driven-decision-culture.html"><span class="rcat">데이터분석</span><span class="rtitle">데이터 기반 의사결정 문화 만들기</span></a></li></ul>
+    </section>
+    
+    <a class="backhome" href="index.html"><span class="ko">← 전체 글 보기</span><span class="en">← All posts</span></a>
+  </article>
+</div>
+<footer class="ft"><div class="ft-in">
+  <a class="wordmark" href="index.html">빛의여행<span class="dot">.</span></a>
+  
+  <nav class="ftlinks" aria-label="other blogs">
+    <span class="ftlabel"><span class="ko">다른 블로그</span><span class="en">Elsewhere</span></span>
+    <a href="https://gemini2k.blog/" target="_blank" rel="noopener">WordPress</a><a href="https://gemini2k.blogspot.com/" target="_blank" rel="noopener">Blogger</a><a href="https://gemini2k.tistory.com/" target="_blank" rel="noopener">Tistory</a><a href="https://blog.naver.com/gemini2k" target="_blank" rel="noopener">Naver Blog</a><a href="https://cafe.naver.com/gemini2k" target="_blank" rel="noopener">Naver Cafe</a>
+  </nav>
+  
+  <div class="copy">© 빛의여행 — <span class="ko">기술과 데이터로 공공의 일상을 잇는 기록.</span><span class="en">Notes on tech and data for the public sector.</span> · <a href="privacy.html"><span class="ko">개인정보처리방침</span><span class="en">Privacy</span></a></div>
+</div></footer>
+<script>function toggleLang(){var en=document.documentElement.classList.toggle('lang-en');try{localStorage.setItem('lang',en?'en':'ko');}catch(e){}}</script>
+</body></html>
