@@ -20,8 +20,29 @@ html:not(.lang-en) .en{display:none;}
 .wordmark .dot{color:var(--accent);}
 .nav{display:flex;gap:1.1rem;margin-left:auto;align-items:center;flex-wrap:wrap;
   font-size:.92rem;font-weight:500;color:var(--muted);justify-content:flex-end;}
-.nav a:hover{color:var(--text);}
-.nav a.navon{color:var(--accent);font-weight:700;}
+/* 헤더 메뉴: 카테고리마다 텍스트 커버(.tf-*)와 같은 고유 색 — --c(글자·밑줄, 진한 톤) / --d(점, 밝은 톤) (2026-12-05) */
+.nav{gap:.35rem .25rem;}
+.nav .nc{--c:var(--accent);--d:var(--accent);position:relative;display:inline-flex;align-items:center;gap:.38rem;
+  padding:.34rem .6rem;border-radius:999px;color:#4E5566;transition:color .15s,background .15s;}
+.nav .nc::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--d);opacity:.85;flex:none;}
+.nav .nc:hover{color:var(--c);background:color-mix(in srgb,var(--d) 10%,transparent);}
+.nav .nc.navon{color:var(--c);font-weight:700;background:color-mix(in srgb,var(--d) 14%,transparent);}
+.nav .nc-all{--c:#B8611A;--d:var(--accent);}
+.nav .nc-all::before{display:none;}
+.nav .nc-news{--c:#2e3a56;--d:#4a5c83;}
+.nav .nc-ai{--c:#5a3f99;--d:#7457b3;}
+.nav .nc-data{--c:#1b5d4f;--d:#2e8d74;}
+.nav .nc-security{--c:#8f3644;--d:#b35260;}
+.nav .nc-privacy{--c:#7a531f;--d:#a8752f;}
+.nav .nc-gis{--c:#1f5f86;--d:#3690bd;}
+.nav .nc-audit{--c:#3d4a5c;--d:#5f7590;}
+.nav .nc-cert{--c:#6d3a7a;--d:#8c4f99;}
+.nav .navsep{width:1px;height:1.1rem;background:var(--border);margin:0 .35rem;}
+.nav .navutil{padding:.34rem .5rem;color:#4E5566;}
+.nav .navutil:hover{color:var(--text);}
+.nav .navtool{padding:.28rem .7rem;border:1px solid var(--border);border-radius:999px;color:#4E5566;font-weight:600;background:var(--surface);}
+.nav .navtool:hover{color:#1D4ED8;border-color:#1D4ED8;}
+@media(max-width:760px){.nav .navsep{display:none;}}
 .langtoggle{border:1px solid var(--border);background:var(--surface);border-radius:999px;
   padding:.3rem .75rem;font-size:.8rem;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;}
 .langtoggle:hover{color:var(--accent);border-color:var(--accent);}
@@ -117,6 +138,8 @@ html:not(.lang-en) .en{display:none;}
 .labels{display:flex;flex-wrap:wrap;gap:.5rem;margin:2.5rem 0 1rem;}
 .labels span{font-size:.8rem;font-weight:600;color:var(--muted);background:#EEF0F4;padding:.35rem .8rem;border-radius:999px;}
 .backhome{display:inline-block;margin-top:1rem;font-weight:600;color:var(--accent);}
+.archived{margin:1rem 0 1.4rem;padding:.8rem 1rem;border:1px solid var(--border);border-left:4px solid #D97706;border-radius:8px;background:#FFFBF2;}
+.post-body table.hist th,.post-body table.hist td{white-space:nowrap;}.post-body table.hist td:nth-child(3),.post-body table.hist th:nth-child(3){white-space:normal;}
 .related{margin:2.6rem 0 1.4rem;padding-top:1.6rem;border-top:1px solid var(--border);}
 .related h2{font-size:1.08rem;font-weight:700;margin:0 0 .9rem;}
 .related ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;}
@@ -130,8 +153,18 @@ html:not(.lang-en) .en{display:none;}
 .ft .wordmark{color:#fff;}
 .ftlinks{margin-left:auto;display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap;font-size:.9rem;color:#C7CBD4;}
 .ftlinks .ftlabel{color:#7E8493;font-size:.8rem;font-weight:600;}
-.ftlinks a{color:#C7CBD4;}
-.ftlinks a:hover{color:var(--accent);}
+/* 다른 블로그: 플랫폼 공식 브랜드 색을 점·호버 색으로 (어두운 배경 대비 위해 일부 밝은 톤) */
+.ftlinks a{--b:#C7CBD4;display:inline-flex;align-items:center;gap:.42rem;color:#C7CBD4;padding:.3rem .7rem;
+  border:1px solid #2A2E38;border-radius:999px;transition:color .15s,border-color .15s;}
+.ftlinks a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--b);flex:none;}
+.ftlinks a:hover{color:var(--b);border-color:var(--b);}
+.ftlinks .fl-wordpress{--b:#3A9AD9;}   /* WordPress #21759B 의 밝은 톤 */
+.ftlinks .fl-blogger{--b:#FF5722;}
+.ftlinks .fl-tistory{--b:#FF6B3D;}     /* Tistory 주황 */
+.ftlinks .fl-naverblog,.ftlinks .fl-navercafe{--b:#03C75A;}
+/* 개인정보 처리방침: 시행령 제31조 제2항 — 다른 고지와 색·굵기로 구분 */
+.ft .copy a.ft-policy{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.ft .copy a.ft-policy:hover{color:#F3A766;}
 .ft .copy{width:100%;font-size:.8rem;color:#7E8493;border-top:1px solid #2A2E38;padding-top:1.2rem;margin-top:.4rem;}
 .no-posts{text-align:center;color:var(--muted);padding:4rem 0;}
 .pager{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:2.8rem;}

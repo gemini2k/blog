@@ -35,9 +35,10 @@
 <header class="hdr"><div class="hdr-in">
   <a class="wordmark" href="index.html">빛의여행<span class="dot">.</span></a>
   <nav class="nav">
-    <a href="index.html" class="navon"><span class="ko">전체</span><span class="en">All</span></a><a href="cat-news.html"><span class="ko">뉴스</span><span class="en">News</span></a><a href="cat-ai.html"><span class="ko">인공지능</span><span class="en">AI</span></a><a href="cat-data.html"><span class="ko">데이터분석</span><span class="en">Data</span></a><a href="cat-security.html"><span class="ko">정보보안</span><span class="en">Security</span></a><a href="cat-privacy.html"><span class="ko">개인정보</span><span class="en">Privacy</span></a><a href="cat-gis.html"><span class="ko">공간정보</span><span class="en">GIS</span></a><a href="cat-audit.html"><span class="ko">감리</span><span class="en">IS Audit</span></a><a href="cat-cert.html"><span class="ko">자격증</span><span class="en">Certifications</span></a>
-    <a href="about.html"><span class="ko">소개</span><span class="en">About</span></a>
-    <a href="https://gemini2k.co.kr" target="_blank" rel="noopener" class="navtool"><span class="ko">도구</span><span class="en">Tools</span></a>
+    <a href="index.html" class="nc nc-all navon" aria-current="page"><span class="ko">전체</span><span class="en">All</span></a><a href="cat-news.html" class="nc nc-news"><span class="ko">뉴스</span><span class="en">News</span></a><a href="cat-ai.html" class="nc nc-ai"><span class="ko">인공지능</span><span class="en">AI</span></a><a href="cat-data.html" class="nc nc-data"><span class="ko">데이터분석</span><span class="en">Data</span></a><a href="cat-security.html" class="nc nc-security"><span class="ko">정보보안</span><span class="en">Security</span></a><a href="cat-privacy.html" class="nc nc-privacy"><span class="ko">개인정보</span><span class="en">Privacy</span></a><a href="cat-gis.html" class="nc nc-gis"><span class="ko">공간정보</span><span class="en">GIS</span></a><a href="cat-audit.html" class="nc nc-audit"><span class="ko">감리</span><span class="en">IS Audit</span></a><a href="cat-cert.html" class="nc nc-cert"><span class="ko">자격증</span><span class="en">Certifications</span></a>
+    <span class="navsep" aria-hidden="true"></span>
+    <a href="about.html" class="navutil"><span class="ko">소개</span><span class="en">About</span></a>
+    <a href="https://gemini2k.co.kr" target="_blank" rel="noopener" class="navtool"><span class="ko">도구</span><span class="en">Tools</span><span aria-hidden="true"> ↗</span></a>
     <button class="langtoggle" type="button" onclick="toggleLang()" aria-label="language"><span class="ko">EN</span><span class="en">한국어</span></button>
   </nav>
 </div></header>
@@ -73,10 +74,10 @@
   
   <nav class="ftlinks" aria-label="other blogs">
     <span class="ftlabel"><span class="ko">다른 블로그</span><span class="en">Elsewhere</span></span>
-    <a href="https://gemini2k.blog/" target="_blank" rel="noopener">WordPress</a><a href="https://gemini2k.blogspot.com/" target="_blank" rel="noopener">Blogger</a><a href="https://gemini2k.tistory.com/" target="_blank" rel="noopener">Tistory</a><a href="https://blog.naver.com/gemini2k" target="_blank" rel="noopener">Naver Blog</a><a href="https://cafe.naver.com/gemini2k" target="_blank" rel="noopener">Naver Cafe</a>
+    <a href="https://gemini2k.blog/" target="_blank" rel="noopener" class="fl fl-wordpress">WordPress</a><a href="https://gemini2k.blogspot.com/" target="_blank" rel="noopener" class="fl fl-blogger">Blogger</a><a href="https://gemini2k.tistory.com/" target="_blank" rel="noopener" class="fl fl-tistory">Tistory</a><a href="https://blog.naver.com/gemini2k" target="_blank" rel="noopener" class="fl fl-naverblog">Naver Blog</a><a href="https://cafe.naver.com/gemini2k" target="_blank" rel="noopener" class="fl fl-navercafe">Naver Cafe</a>
   </nav>
   
-  <div class="copy">© 빛의여행 — <span class="ko">기술과 데이터로 공공의 일상을 잇는 기록.</span><span class="en">Notes on tech and data for the public sector.</span> · <a href="privacy.html"><span class="ko">개인정보처리방침</span><span class="en">Privacy</span></a></div>
+  <div class="copy">© 빛의여행 — <span class="ko">기술과 데이터로 공공의 일상을 잇는 기록.</span><span class="en">Notes on tech and data for the public sector.</span> · <a href="privacy.html" class="ft-policy"><span class="ko">개인정보 처리방침</span><span class="en">Privacy Policy</span></a></div>
 </div></footer>
 <script>function toggleLang(){var en=document.documentElement.classList.toggle('lang-en');try{localStorage.setItem('lang',en?'en':'ko');}catch(e){}}</script>
 </body></html>
