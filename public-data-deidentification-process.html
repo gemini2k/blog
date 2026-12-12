@@ -1,0 +1,152 @@
+
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<title>공공데이터 개방 전 개인정보 처리, 가명처리와 익명처리 절차 정리 · 빛의여행</title>
+<meta name="description" content="공공데이터를 개방하거나 외부에 제공하기 전에 개인정보를 어떻게 처리해야 하는지, 가명정보와 익명정보의 차이와 법적 근거, 2026년 3월 전면 개정된 「가명정보 처리 가이드라인」의 5단계 절차를 공공기관 실무자 관점에서 정리합니다."/>
+<link rel="canonical" href="https://gemini2k.kr/public-data-deidentification-process.html"/>
+
+<meta name="google-site-verification" content="dP1lX4WQJ_p9BA2FLp0NJOC-HSh3YjbdrYMpSSLKvMI"/>
+<meta name="naver-site-verification" content="eb8cd06a529fb9f22f2db45b434fb83254f1c44d"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="빛의여행"/>
+<meta property="og:title" content="공공데이터 개방 전 개인정보 처리, 가명처리와 익명처리 절차 정리"/>
+<meta property="og:description" content="공공데이터를 개방하거나 외부에 제공하기 전에 개인정보를 어떻게 처리해야 하는지, 가명정보와 익명정보의 차이와 법적 근거, 2026년 3월 전면 개정된 「가명정보 처리 가이드라인」의 5단계 절차를 공공기관 실무자 관점에서 정리합니다."/>
+<meta property="og:url" content="https://gemini2k.kr/public-data-deidentification-process.html"/>
+<meta property="og:image" content="https://gemini2k.kr/assets/public-data-deidentification-process-a53405004e.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="공공데이터 개방 전 개인정보 처리, 가명처리와 익명처리 절차 정리"/>
+<meta name="twitter:description" content="공공데이터를 개방하거나 외부에 제공하기 전에 개인정보를 어떻게 처리해야 하는지, 가명정보와 익명정보의 차이와 법적 근거, 2026년 3월 전면 개정된 「가명정보 처리 가이드라인」의 5단계 절차를 공공기관 실무자 관점에서 정리합니다."/>
+<meta name="twitter:image" content="https://gemini2k.kr/assets/public-data-deidentification-process-a53405004e.webp"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W0ZXZT5ED"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6W0ZXZT5ED');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5930096672475061" crossorigin="anonymous"></script>
+<script>try{if(localStorage.getItem('lang')==='en')document.documentElement.className+=' lang-en';}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="alternate" type="application/rss+xml" title="빛의여행" href="feed.xml"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"공공데이터 개방 전 개인정보 처리, 가명처리와 익명처리 절차 정리","description":"공공데이터를 개방하거나 외부에 제공하기 전에 개인정보를 어떻게 처리해야 하는지, 가명정보와 익명정보의 차이와 법적 근거, 2026년 3월 전면 개정된 「가명정보 처리 가이드라인」의 5단계 절차를 공공기관 실무자 관점에서 정리합니다.","datePublished":"2026-12-12T12:05:23+09:00","dateModified":"2026-12-12T12:05:23+09:00","author":{"@type":"Person","name":"GEMINI2K","url":"https://gemini2k.kr/about.html"},"publisher":{"@type":"Organization","name":"빛의여행","url":"https://gemini2k.kr/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://gemini2k.kr/public-data-deidentification-process.html"},"inLanguage":"ko-KR","image":["https://gemini2k.kr/assets/public-data-deidentification-process-a53405004e.webp"],"keywords":"개인정보, 공공데이터, 가명정보, 익명정보, 가명처리, 개인정보보호법, 공공데이터법"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"빛의여행","item":"https://gemini2k.kr/"},{"@type":"ListItem","position":2,"name":"개인정보","item":"https://gemini2k.kr/cat-privacy.html"},{"@type":"ListItem","position":3,"name":"공공데이터 개방 전 개인정보 처리, 가명처리와 익명처리 절차 정리","item":"https://gemini2k.kr/public-data-deidentification-process.html"}]}]}</script>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <a class="wordmark" href="index.html">빛의여행<span class="dot">.</span></a>
+  <nav class="nav">
+    <a href="index.html" class="nc nc-all navon" aria-current="page"><span class="ko">전체</span><span class="en">All</span></a><a href="cat-news.html" class="nc nc-news"><span class="ko">뉴스</span><span class="en">News</span></a><a href="cat-ai.html" class="nc nc-ai"><span class="ko">인공지능</span><span class="en">AI</span></a><a href="cat-data.html" class="nc nc-data"><span class="ko">데이터분석</span><span class="en">Data</span></a><a href="cat-security.html" class="nc nc-security"><span class="ko">정보보안</span><span class="en">Security</span></a><a href="cat-privacy.html" class="nc nc-privacy"><span class="ko">개인정보</span><span class="en">Privacy</span></a><a href="cat-gis.html" class="nc nc-gis"><span class="ko">공간정보</span><span class="en">GIS</span></a><a href="cat-audit.html" class="nc nc-audit"><span class="ko">감리</span><span class="en">IS Audit</span></a><a href="cat-cert.html" class="nc nc-cert"><span class="ko">자격증</span><span class="en">Certifications</span></a>
+    <span class="navsep" aria-hidden="true"></span>
+    <a href="about.html" class="navutil"><span class="ko">소개</span><span class="en">About</span></a>
+    <a href="https://gemini2k.co.kr" target="_blank" rel="noopener" class="navtool"><span class="ko">도구</span><span class="en">Tools</span><span aria-hidden="true"> ↗</span></a>
+    <button class="langtoggle" type="button" onclick="toggleLang()" aria-label="language"><span class="ko">EN</span><span class="en">한국어</span></button>
+  </nav>
+</div></header>
+<div class="wrap">
+  <article class="post">
+    <h1 class="post-title">공공데이터 개방 전 개인정보 처리, 가명처리와 익명처리 절차 정리</h1>
+    <div class="post-meta"><span class="author">GEMINI2K</span><span>·</span><span>2026년 12월 12일</span></div>
+    <img class="post-hero" src="assets/public-data-deidentification-process-a53405004e.webp" alt="공공데이터 개방 전 개인정보 처리, 가명처리와 익명처리 절차 정리"/>
+    <div class="post-body"><h2>먼저 갈라야 할 것: 누구에게 내보내는가</h2>
+<p>개인정보가 섞인 공공데이터를 밖으로 내보낼 때 첫 질문은 "어떤 기법으로 가릴까"가 아니라 "받는 사람이 누구인가"다. 공공데이터포털처럼 누구나 내려받는 개방인지, 특정 연구기관에 넘기는 제공인지에 따라 적용되는 틀이 달라진다.</p>
+<p>개인정보보호위원회 「가명정보 처리 가이드라인」(2026. 3.)은 가명정보를 불특정 다수에게 공개하는 것은 사실상 제한되며, 이 경우 익명정보로 처리하는 것을 원칙으로 한다고 안내한다. 공개 목적이 통계작성·과학적 연구·공익적 기록보존에 해당하는지 불분명하고, 공개된 가명정보를 누가 다른 정보와 결합할지 확인하기 어렵기 때문이다. 정리하면 일반 개방은 익명처리, 특정 기관 제공은 가명처리가 기본 구도다.</p>
+<h2>가명정보와 익명정보의 차이</h2>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>가명정보</th>
+<th>익명정보</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>근거</td>
+<td>개인정보 보호법 제2조제1호다목·제1호의2</td>
+<td>개인정보 보호법 제58조의2</td>
+</tr>
+<tr>
+<td>개념</td>
+<td>가명처리로 추가 정보의 사용·결합 없이는 특정 개인을 알아볼 수 없는 정보</td>
+<td>시간·비용·기술 등을 합리적으로 고려할 때 다른 정보를 사용해도 더 이상 개인을 알아볼 수 없는 정보</td>
+</tr>
+<tr>
+<td>법 적용</td>
+<td>개인정보에 포함되어 법 적용을 받음</td>
+<td>법을 적용하지 않음</td>
+</tr>
+<tr>
+<td>동의 없는 처리</td>
+<td>통계작성, 과학적 연구, 공익적 기록보존 등 목적에 한함(제28조의2)</td>
+<td>목적 제한 없음</td>
+</tr>
+</tbody>
+</table>
+<p>가명처리는 법 제2조제1호의2에서 "개인정보의 일부를 삭제하거나 일부 또는 전부를 대체하는 등의 방법으로 추가 정보가 없이는 특정 개인을 알아볼 수 없도록 처리하는 것"으로 정의된다. 가이드라인은 가명정보에서 추가정보만 지웠다고 바로 익명정보가 되는 것은 아니며, 시간·비용·기술을 합리적으로 고려해 따로 판단해야 한다고 밝힌다.</p>
+<h2>공공데이터법과의 관계</h2>
+<p>공공데이터법 제17조제1항은 공공기관이 보유·관리하는 공공데이터를 국민에게 제공하되, 「공공기관의 정보공개에 관한 법률」 제9조의 비공개대상정보 등을 포함한 경우는 제외한다. 정보공개법 제9조제1항제6호는 공개될 경우 사생활의 비밀 또는 자유를 침해할 우려가 있는 개인정보를 비공개 대상으로 둔다. 다만 공공데이터법 제17조제2항에 따라 그 부분을 기술적으로 분리할 수 있으면 해당 부분을 뺀 나머지는 제공해야 한다.</p>
+<p>가이드라인 Q&amp;A는 개인정보가 포함된 공공데이터를 가명처리해 제공하는 것에 대해, 개인정보 보호법 제28조의2제1항의 목적이라면 가능하고 공공데이터법 제17조제1항이 이를 제한하지 않는다고 답한다.</p>
+<h2>가이드라인의 가명처리 5단계</h2>
+<p>2026년 3월 개정 가이드라인은 절차를 다음 다섯 단계로 정리한다.</p>
+<ol>
+<li><strong>사전준비</strong>: 처리 목적을 구체적으로 정하고 필요한 항목을 고른다. "통계", "AI 학습"처럼 추상적으로 적으면 안 된다.</li>
+<li><strong>위험성 검토</strong>: 내부 활용은 저위험, 제3자 제공은 처리 환경을 제공기관이 통제할 수 있으면 중위험, 없으면 고위험으로 본다. 사례에 따라 조정할 수 있고, 판단 근거는 「위험성 검토서」로 남긴다.</li>
+<li><strong>가명처리</strong>: 항목별 처리 방법과 수준을 정해 수행한다. 가이드라인은 목표가 재식별 위험을 0으로 만드는 것이 아니라 처리환경 안에서 통제 가능한 수준으로 낮추는 것이라고 설명한다.</li>
+<li><strong>적정성 검토</strong>: 저위험은 담당자 검토, 중위험은 내부 심의, 고위험은 적정성 검토위원회로 차등화한다. 부적정이면 앞 단계를 다시 거친다.</li>
+<li><strong>안전한 관리</strong>: 활용 중 재식별 가능성을 계속 살피고 기록을 관리한다.</li>
+</ol>
+<p>서식은 10종으로 통합됐고, 위험도에 따라 필수 서류가 저위험 3종, 중위험 7종, 고위험 9종으로 달라진다.</p>
+<h2>법이 정한 안전조치와 금지사항</h2>
+<ul>
+<li><strong>추가정보 분리</strong>: 원래 상태로 복원하기 위한 추가 정보는 별도로 분리해 보관·관리한다(법 제28조의4제1항). 시행령 제29조의5제1항은 가명정보와 추가정보의 분리 보관, 접근 권한 분리를 요구한다.</li>
+<li><strong>처리 기록</strong>: 처리 목적, 가명처리한 항목, 이용내역, 제3자 제공 시 제공받는 자 등을 기록하고, 파기한 경우 파기한 날부터 3년 이상 보관한다(법 제28조의4제3항, 시행령 제29조의5제2항).</li>
+<li><strong>제3자 제공 제한</strong>: 제3자에게 제공할 때 특정 개인을 알아보기 위해 사용될 수 있는 정보를 포함하면 안 된다(법 제28조의2제2항).</li>
+<li><strong>재식별 금지</strong>: 특정 개인을 알아보기 위한 목적으로 처리하면 안 되고, 처리 중 개인을 알아볼 수 있는 정보가 생기면 즉시 처리를 중지하고 지체 없이 회수·파기한다(법 제28조의5).</li>
+</ul>
+<h2>다른 기관 데이터와 결합할 때</h2>
+<p>서로 다른 개인정보처리자 간 가명정보 결합은 보호위원회 또는 관계 중앙행정기관의 장이 지정하는 전문기관이 수행한다(법 제28조의3제1항). 결합된 정보를 밖으로 가져가려면 가명정보 또는 익명정보로 처리한 뒤 전문기관의 장의 승인을 받아야 한다(같은 조 제2항). 시행령 제29조의3제4항은 결합 목적과 반출 정보의 관련성, 특정 개인을 알아볼 가능성이 없을 것, 안전조치 계획을 승인 기준으로 둔다.</p>
+<h2>실무 점검표</h2>
+<ul>
+<li>개방(불특정 다수)인가, 특정 기관 제공인가</li>
+<li>개방이라면 익명정보 수준인지, 또는 개인정보 부분을 분리해 제외했는지</li>
+<li>가명정보 제공이라면 목적이 통계작성·과학적 연구·공익적 기록보존 등에 해당하는지</li>
+<li>위험도 판단 근거를 「위험성 검토서」에 남겼는지</li>
+<li>위험도에 맞는 방식으로 적정성 검토를 거쳤는지</li>
+<li>추가정보를 분리 보관하고 접근 권한을 나눴는지</li>
+<li>처리 기록을 작성하고 파기 후 3년 이상 보관 계획이 있는지</li>
+<li>다른 기관 데이터와 결합한다면 결합전문기관을 거치는지</li>
+</ul>
+<h2>참고 자료</h2>
+<ul>
+<li><a href="https://www.law.go.kr/법령/개인정보보호법">개인정보 보호법(국가법령정보센터)</a></li>
+<li><a href="https://www.law.go.kr/법령/개인정보보호법시행령">개인정보 보호법 시행령(국가법령정보센터)</a></li>
+<li><a href="https://www.law.go.kr/법령/공공데이터의제공및이용활성화에관한법률">공공데이터의 제공 및 이용 활성화에 관한 법률(국가법령정보센터)</a></li>
+<li><a href="https://www.law.go.kr/법령/공공기관의정보공개에관한법률">공공기관의 정보공개에 관한 법률(국가법령정보센터)</a></li>
+<li><a href="https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&amp;mCode=C020010000&amp;nttId=11928">개인정보보호위원회 보도자료 「가명정보 처리 가이드라인」 전면 개정(2026. 3. 31.)</a></li>
+<li><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156751967">대한민국 정책브리핑 보도자료(가이드라인 원문 첨부)</a></li>
+</ul>
+
+<hr/>
+<p class="ai-disclosure" style="font-size:0.9em;color:#6b7280;margin-top:1.5em">ℹ️ 이 글은 생성형 AI로 작성되었습니다. 대표 이미지도 AI로 생성했습니다. 법령·수치·일정 등은 관계 기관의 원문(법령, 고시, 보도자료)으로 확인하시기 바랍니다.</p></div>
+    <div class="labels"><span>#개인정보</span><span>#공공데이터</span><span>#가명정보</span><span>#익명정보</span><span>#가명처리</span><span>#개인정보보호법</span><span>#공공데이터법</span></div>
+    
+    <section class="related" aria-label="related posts">
+      <h2><span class="ko">함께 읽으면 좋은 글</span><span class="en">Related posts</span></h2>
+      <ul><li><a href="pia-procedure-for-public-institutions.html"><span class="rcat">개인정보</span><span class="rtitle">개인정보 영향평가, 누가 언제 어떻게 받나: 공공기관 실무 절차 정리</span></a></li></ul>
+    </section>
+    
+    <a class="backhome" href="index.html"><span class="ko">← 전체 글 보기</span><span class="en">← All posts</span></a>
+  </article>
+</div>
+<footer class="ft"><div class="ft-in">
+  <a class="wordmark" href="index.html">빛의여행<span class="dot">.</span></a>
+  
+  <nav class="ftlinks" aria-label="other blogs">
+    <span class="ftlabel"><span class="ko">다른 블로그</span><span class="en">Elsewhere</span></span>
+    <a href="https://gemini2k.blog/" target="_blank" rel="noopener" class="fl fl-wordpress">WordPress</a><a href="https://gemini2k.blogspot.com/" target="_blank" rel="noopener" class="fl fl-blogger">Blogger</a><a href="https://gemini2k.tistory.com/" target="_blank" rel="noopener" class="fl fl-tistory">Tistory</a><a href="https://blog.naver.com/gemini2k" target="_blank" rel="noopener" class="fl fl-naverblog">Naver Blog</a><a href="https://cafe.naver.com/gemini2k" target="_blank" rel="noopener" class="fl fl-navercafe">Naver Cafe</a>
+  </nav>
+  
+  <div class="copy">© 빛의여행 — <span class="ko">기술과 데이터로 공공의 일상을 잇는 기록.</span><span class="en">Notes on tech and data for the public sector.</span> · <a href="privacy.html" class="ft-policy"><span class="ko">개인정보 처리방침</span><span class="en">Privacy Policy</span></a></div>
+</div></footer>
+<script>function toggleLang(){var en=document.documentElement.classList.toggle('lang-en');try{localStorage.setItem('lang',en?'en':'ko');}catch(e){}}</script>
+</body></html>
