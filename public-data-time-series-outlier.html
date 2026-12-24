@@ -1,0 +1,190 @@
+
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<title>공공데이터 시계열 이상치 자동 탐지 도구 활용 · 빛의여행</title>
+<meta name="description" content="공공데이터 시계열 이상치 자동 탐지 도구 활용법과 해양·지자기 데이터 사례, 오픈API 인증 및 오류 점검 정보를 제공합니다."/>
+<link rel="canonical" href="https://gemini2k.kr/public-data-time-series-outlier.html"/>
+
+<meta name="google-site-verification" content="dP1lX4WQJ_p9BA2FLp0NJOC-HSh3YjbdrYMpSSLKvMI"/>
+<meta name="naver-site-verification" content="eb8cd06a529fb9f22f2db45b434fb83254f1c44d"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="빛의여행"/>
+<meta property="og:title" content="공공데이터 시계열 이상치 자동 탐지 도구 활용"/>
+<meta property="og:description" content="공공데이터 시계열 이상치 자동 탐지 도구 활용법과 해양·지자기 데이터 사례, 오픈API 인증 및 오류 점검 정보를 제공합니다."/>
+<meta property="og:url" content="https://gemini2k.kr/public-data-time-series-outlier.html"/>
+<meta property="og:image" content="https://gemini2k.kr/assets/public-data-time-series-outlier-05e88eaae7.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="공공데이터 시계열 이상치 자동 탐지 도구 활용"/>
+<meta name="twitter:description" content="공공데이터 시계열 이상치 자동 탐지 도구 활용법과 해양·지자기 데이터 사례, 오픈API 인증 및 오류 점검 정보를 제공합니다."/>
+<meta name="twitter:image" content="https://gemini2k.kr/assets/public-data-time-series-outlier-05e88eaae7.webp"/>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W0ZXZT5ED"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6W0ZXZT5ED');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5930096672475061" crossorigin="anonymous"></script>
+<script>try{if(localStorage.getItem('lang')==='en')document.documentElement.className+=' lang-en';}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="alternate" type="application/rss+xml" title="빛의여행" href="feed.xml"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"공공데이터 시계열 이상치 자동 탐지 도구 활용","description":"공공데이터 시계열 이상치 자동 탐지 도구 활용법과 해양·지자기 데이터 사례, 오픈API 인증 및 오류 점검 정보를 제공합니다.","datePublished":"2026-12-24T22:10:29+09:00","dateModified":"2026-12-24T22:10:29+09:00","author":{"@type":"Person","name":"GEMINI2K","url":"https://gemini2k.kr/about.html"},"publisher":{"@type":"Organization","name":"빛의여행","url":"https://gemini2k.kr/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://gemini2k.kr/public-data-time-series-outlier.html"},"inLanguage":"ko-KR","image":["https://gemini2k.kr/assets/public-data-time-series-outlier-05e88eaae7.webp"],"keywords":"데이터분석, 공공데이터 활용, 시계열 이상치 탐지, 오픈API 사용법, 해양수질 데이터, 지자기 변화 데이터"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"빛의여행","item":"https://gemini2k.kr/"},{"@type":"ListItem","position":2,"name":"데이터분석","item":"https://gemini2k.kr/cat-data.html"},{"@type":"ListItem","position":3,"name":"공공데이터 시계열 이상치 자동 탐지 도구 활용","item":"https://gemini2k.kr/public-data-time-series-outlier.html"}]}]}</script>
+</head>
+<body>
+<header class="hdr"><div class="hdr-in">
+  <a class="wordmark" href="index.html">빛의여행<span class="dot">.</span></a>
+  <nav class="nav">
+    <a href="index.html" class="nc nc-all navon" aria-current="page"><span class="ko">전체</span><span class="en">All</span></a><a href="cat-news.html" class="nc nc-news"><span class="ko">뉴스</span><span class="en">News</span></a><a href="cat-ai.html" class="nc nc-ai"><span class="ko">인공지능</span><span class="en">AI</span></a><a href="cat-data.html" class="nc nc-data"><span class="ko">데이터분석</span><span class="en">Data</span></a><a href="cat-security.html" class="nc nc-security"><span class="ko">정보보안</span><span class="en">Security</span></a><a href="cat-privacy.html" class="nc nc-privacy"><span class="ko">개인정보</span><span class="en">Privacy</span></a><a href="cat-gis.html" class="nc nc-gis"><span class="ko">공간정보</span><span class="en">GIS</span></a><a href="cat-audit.html" class="nc nc-audit"><span class="ko">감리</span><span class="en">IS Audit</span></a><a href="cat-cert.html" class="nc nc-cert"><span class="ko">자격증</span><span class="en">Certifications</span></a>
+    <span class="navsep" aria-hidden="true"></span>
+    <a href="about.html" class="navutil"><span class="ko">소개</span><span class="en">About</span></a>
+    <a href="https://gemini2k.co.kr" target="_blank" rel="noopener" class="navtool"><span class="ko">도구</span><span class="en">Tools</span><span aria-hidden="true"> ↗</span></a>
+    <button class="langtoggle" type="button" onclick="toggleLang()" aria-label="language"><span class="ko">EN</span><span class="en">한국어</span></button>
+  </nav>
+</div></header>
+<div class="wrap">
+  <article class="post">
+    <h1 class="post-title">공공데이터 시계열 이상치 자동 탐지 도구 활용</h1>
+    <div class="post-meta"><span class="author">GEMINI2K</span><span>·</span><span>2026년 12월 24일</span></div>
+    <img class="post-hero" src="assets/public-data-time-series-outlier-05e88eaae7.webp" alt="공공데이터 시계열 이상치 자동 탐지 도구 활용"/>
+    <div class="post-body"><p>공공기관이나 기업에서 시계열 데이터에 이상치를 빠르게 탐지해야 할 상황이 반복된다. 예를 들어, 해양환경공단이 제공하는 낙동강 을숙도 수질자동측정망 데이터, 우주항공청의 제주 지자기 변화량 데이터처럼 대용량 시계열 데이터가 존재할 때, 시스템 모니터링이나 정책 수립의 근거로 이상치 검출이 필수다.</p>
+<h2>공공데이터 활용: 다운 및 오픈 API 이용 조건</h2>
+<p>공공데이터포털에 개방되는 3단계 이상의 오픈 포맷 파일데이터는 오픈 API(REST API 기반 JSON/XML) 형태로 자동 변환되어 제공된다. 오픈 API를 쓰려면 반드시 공공데이터포털 회원 가입과 활용신청이 필요하다. 단순 파일 다운로드는 로그인 없이 바로 가능하지만, API 호출 시에는 인증키(API 서비스키)가 요청 파라미터에 포함되어야 한다.</p>
+<p>API 사용에는 일일·초당 호출 제한이 있으며, 초과하면 일시적으로 중지되거나 트래픽 증설을 별도로 신청해야 한다. 호출 서버의 IP가 차단될 수도 있는데, 그럴 땐 호출 서버 IP를 확인하고 해제가 필요하면 공공데이터활용지원센터에 문의해야 한다. 인증 오류가 발생할 경우에는 활용신청 승인상태, 인증키 등록/기한 만료 여부를 우선 점검해야 한다.</p>
+<p>파일데이터 이용(다운로드)은 별도의 비용이나 권한 제약 없이 열람할 수 있어서, 대량의 데이터를 사전에 확보하고 이상치 탐지 테스트를 해볼 수도 있다. 활용신청이나 이상 탐지 자동화 지원이 필요할 땐 공공데이터활용지원센터(1566-0025)로 문의하면 된다.</p>
+<h2>대표적 시계열 데이터 1: 해양수질자동측정망 낙동을숙</h2>
+<ul>
+<li>제공처: 해양환경공단 AI디지털융합처·공공데이터활용지원센터</li>
+<li>법령 근거: 해양환경관리법</li>
+<li>데이터 항목(예시): 수온, 염분(psu), DO, pH, 탁도, 전기전도도, 클로로필(µg/L) 등</li>
+<li>제공형태: CSV, XML, JSON(총 50100행)</li>
+<li>특징: 낙동강 을숙도 해역의 실시간 자동측정망 자료, 각 항목 연속 측정 결과(시계열)</li>
+<li>용도: 수질환경 변화 분석, 오염원 감시, 수생태계 평가, 정책 기초자료 제공</li>
+<li>한계 사항: 남조류 데이터 일부 항목이 비어 있으므로 결측값·이상값 처리가 필요하다</li>
+<li>업데이트: 연 1회, 차기 등록 2027-11-30 예정</li>
+<li>비용: 무료, 이용허락범위 제한 없음</li>
+</ul>
+<p>공공데이터에는 일부 항목이 누락될 수 있으므로 사전 전처리가 선행돼야 한다.</p>
+<h2>대표적 시계열 데이터 2: 제주 지자기 변화량</h2>
+<ul>
+<li>제공처: 우주항공청 우주환경센터·공공데이터활용지원센터</li>
+<li>데이터 항목: 관측일시, X/Y/Z 성분 변화값, 적재일시(모두 가변문자형)</li>
+<li>제공형태: CSV, XML, JSON</li>
+<li>용도: 우주환경/태양활동 변화에 따른 지자기 교란 감지, 전리층 변동·이상치 탐지</li>
+</ul>
+<p>우주환경·지자기 데이터처럼 시계열 내 급격한 이상 현상, 장기·단기 패턴 변화 및 이상 탐지 니즈가 많은 경우, 시계열 분석에서 급변점이나 이상치 탐지 알고리즘(Auto Outlier Detection 등)과 연계해 결과 검증용으로 활용된다.</p>
+<h2>오픈 API 인증 및 활용 관련 오류 체크표</h2>
+<p>아래는 공공데이터 오픈 API 연동 혹은 자동화 처리 시스템 구축 시 자주 마주치는 주요 에러 코드와 원인, 점검 포인트다.</p>
+<table>
+<thead>
+<tr>
+<th>에러 메시지</th>
+<th>코드</th>
+<th>원인 및 점검</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>APPLICATION_ERROR</td>
+<td>01</td>
+<td>GW 내부 일시적 오류, 잠시 후 재시도</td>
+</tr>
+<tr>
+<td>HTTP_ERROR</td>
+<td>04</td>
+<td>잘못된 HTTP 요청/응답 실패, 요청 URL·방식 검토</td>
+</tr>
+<tr>
+<td>SERVICETIMEOUT_ERROR</td>
+<td>05</td>
+<td>기관 API/GW 연결 지연, 잠시 후 재요청</td>
+</tr>
+<tr>
+<td>INVALID_REQUEST_PARAMETER_ERROR</td>
+<td>10</td>
+<td>요청 파라미터 오류, 명세서 값·형식 확인</td>
+</tr>
+<tr>
+<td>NO_OPENAPI_SERVICE_ERROR</td>
+<td>12</td>
+<td>호출 서비스명 오타/폐기 여부 확인</td>
+</tr>
+<tr>
+<td>SERVICE_KEY_IS_NULL</td>
+<td>20</td>
+<td>인증키 미포함, 발급 인증키 추가</td>
+</tr>
+<tr>
+<td>PERMISSION_DENIED</td>
+<td>20</td>
+<td>활용신청 미완료·권한 부여 여부 검토</td>
+</tr>
+<tr>
+<td>LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR</td>
+<td>22</td>
+<td>일일 호출 허용량 초과, 증설 필요</td>
+</tr>
+<tr>
+<td>LIMITED_NUMBER_OF_SERVICE_REQUESTS_PER_SECOND_EXCEEDS_ERROR</td>
+<td>23</td>
+<td>초당 호출량 초과, 딜레이 후 재호출</td>
+</tr>
+<tr>
+<td>BLACKLIST_IP_ACCESS_ERROR</td>
+<td>29</td>
+<td>호출 서버 IP 차단, 센터에 문의</td>
+</tr>
+<tr>
+<td>SERVICE_ACCESS_DENIED_ERROR</td>
+<td>20</td>
+<td>이용 권한 미확인(신청/승인/중지), 활용 신청 상태 확인</td>
+</tr>
+<tr>
+<td>SERVICE_KEY_IS_NOT_REGISTERED_ERROR</td>
+<td>30</td>
+<td>미등록 인증키, 키 등록/정확성 점검</td>
+</tr>
+<tr>
+<td>DEADLINE_HAS_EXPIRED_ERROR</td>
+<td>31</td>
+<td>인증키 사용 기한 만료, 기간 재확인</td>
+</tr>
+</tbody>
+</table>
+<p>API 기반 자동화 탐지 도구를 배포·실행하려 할 때는 위 항목별 체크리스트를 먼저 적용하면, 구현 자체보다 개발~운영 이관 구간의 실수를 줄일 수 있다.</p>
+<h2>시계열 이상치 탐지 적용 시 유의점</h2>
+<p>공공데이터 시계열은 모두 무료이고 법적·상업적 이용에 별도 제약이 없다. 다만, 결측·이상 영역(예: 남조류 항목 비어 있음, 1회성 수집 불완전, 대용량 행 중 일부 값 오류 등)이 있을 수 있으니 자동화 탐지기나 분석 알고리즘 적용 전 데이터 정합성 확인이 선행돼야 한다.</p>
+<p>이상치 자동 탐지도구 활용을 고민한다면 다음 단계를 권한다:<br />
+1. 우선 파일데이터(로그인 없이 다운로드)로 탐지 도구 효과를 검증해 본 뒤,<br />
+2. 대량·실시간 처리가 필요할 때 오픈 API(회원가입·활용신청·인증키 발급)를 연동,  </p>
+<p>미리 활용지원센터 문의 경로를 확보하면 예기치 않은 차단·변경·인증 문제 대응이 수월해진다.</p>
+<h2>참고 자료</h2>
+<ul>
+<li><a href="https://www.data.go.kr/data/15044193/fileData.do">해양환경공단_해양수질자동측정망 낙동을숙 (공공데이터포털)</a></li>
+<li><a href="https://www.data.go.kr/data/15153996/fileData.do">우주항공청 우주환경센터_국내 제주 지자기 변화량 (공공데이터포털)</a></li>
+</ul>
+
+<hr/>
+<p class="ai-disclosure" style="font-size:0.9em;color:#6b7280;margin-top:1.5em">ℹ️ 이 글은 생성형 AI로 작성되었습니다. 대표 이미지도 AI로 생성했습니다. 법령·수치·일정 등은 관계 기관의 원문(법령, 고시, 보도자료)으로 확인하시기 바랍니다.</p></div>
+    <div class="labels"><span>#데이터분석</span><span>#공공데이터 활용</span><span>#시계열 이상치 탐지</span><span>#오픈API 사용법</span><span>#해양수질 데이터</span><span>#지자기 변화 데이터</span></div>
+    
+    <section class="related" aria-label="related posts">
+      <h2><span class="ko">함께 읽으면 좋은 글</span><span class="en">Related posts</span></h2>
+      <ul><li><a href="data-quality-certification-overview.html"><span class="rcat">데이터분석</span><span class="rtitle">데이터 품질인증(DQ 인증)은 실제로 무엇을 확인하는가</span></a></li><li><a href="public-data-quality-preprocessing.html"><span class="rcat">데이터분석</span><span class="rtitle">공공데이터 품질관리 기준으로 본 데이터 전처리 실무</span></a></li><li><a href="automating-data-processing-with-excel-and-python.html"><span class="rcat">데이터분석</span><span class="rtitle">엑셀과 파이썬을 연계한 데이터 처리 자동화</span></a></li></ul>
+    </section>
+    
+    <a class="backhome" href="index.html"><span class="ko">← 전체 글 보기</span><span class="en">← All posts</span></a>
+  </article>
+</div>
+<footer class="ft"><div class="ft-in">
+  <a class="wordmark" href="index.html">빛의여행<span class="dot">.</span></a>
+  
+  <nav class="ftlinks" aria-label="other blogs">
+    <span class="ftlabel"><span class="ko">다른 블로그</span><span class="en">Elsewhere</span></span>
+    <a href="https://gemini2k.blog/" target="_blank" rel="noopener" class="fl fl-wordpress">WordPress</a><a href="https://gemini2k.blogspot.com/" target="_blank" rel="noopener" class="fl fl-blogger">Blogger</a><a href="https://gemini2k.tistory.com/" target="_blank" rel="noopener" class="fl fl-tistory">Tistory</a><a href="https://blog.naver.com/gemini2k" target="_blank" rel="noopener" class="fl fl-naverblog">Naver Blog</a><a href="https://cafe.naver.com/gemini2k" target="_blank" rel="noopener" class="fl fl-navercafe">Naver Cafe</a>
+  </nav>
+  
+  <div class="copy">© 빛의여행 — <span class="ko">기술과 데이터로 공공의 일상을 잇는 기록.</span><span class="en">Notes on tech and data for the public sector.</span> · <a href="privacy.html" class="ft-policy"><span class="ko">개인정보 처리방침</span><span class="en">Privacy Policy</span></a></div>
+</div></footer>
+<script>function toggleLang(){var en=document.documentElement.classList.toggle('lang-en');try{localStorage.setItem('lang',en?'en':'ko');}catch(e){}}</script>
+</body></html>
